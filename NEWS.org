@@ -12,6 +12,16 @@ This project adheres loosely to [[https://semver.org/spec/v2.0.0.html][Semantic 
 
 *[Released]*
 
+** v1.6.2 (2026-11-29)
+
+The pinned channel moves to the jointhefreeworld v2.0.2 revision, which
+carries guile-dokgen 0.23.2 and the rest of the collection at the same
+commit.  Nothing in the library, the command line or a file format changes.
+
+*** Changed
+
+- The pinned Guix channel is jointhefreeworld v2.0.2.
+
 ** v1.6.1 (2026-11-26)
 
 The pinned Guix channel carries guile-dokgen 0.12.0: the published API
