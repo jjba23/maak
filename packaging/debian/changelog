@@ -1,3 +1,10 @@
+maak (1.6.3-1) unstable; urgency=medium
+
+  * The badges under badges/ are the crystal-glass set of ggg 2.4.0.  No
+    library, command line or file format changed.
+
+ -- Josep Bigorra <jjbigorra@gmail.com>  Mon, 30 Nov 2026 21:08:00 +0100
+
 maak (1.6.1-1) unstable; urgency=medium
 
   * channels.scm pins the jointhefreeworld channel at 59d58ac, the commit

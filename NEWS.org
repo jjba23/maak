@@ -12,6 +12,15 @@ This project adheres loosely to [[https://semver.org/spec/v2.0.0.html][Semantic 
 
 *[Released]*
 
+** v1.6.3 (2026-11-30)
+
+The badges are the crystal-glass set of ggg 2.4.0.  Nothing in the library, the
+command line or a file format changes.
+
+*** Changed
+
+- The badges under =badges/= are the crystal-glass set of ggg 2.4.0.
+
 ** v1.6.2 (2026-11-29)
 
 The pinned channel moves to the jointhefreeworld v2.0.2 revision, which
