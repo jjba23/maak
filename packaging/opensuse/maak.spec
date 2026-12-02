@@ -16,7 +16,7 @@
 #
 
 Name:           maak
-Version:        1.6.3
+Version:        1.6.4
 Release:        0
 Summary:        Command runner à la Make using Guile Scheme
 License:        MIT
@@ -101,3 +101,5 @@ install -D -m 0644 man/maak.1 %{buildroot}%{_mandir}/man1/maak.1
 %{_mandir}/man1/maak.1%{?ext_man}
 
 %changelog
+* Wed Dec 02 2026 Josep Bigorra <jjbigorra@gmail.com> - 1.6.4
+- Builds against Guix master at ecbebf72 and the channel that carries jointhefreeworld 2.0.9; nothing else changed.
