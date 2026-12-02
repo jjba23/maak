@@ -16,7 +16,7 @@
 #
 
 Name:           maak
-Version:        1.6.5
+Version:        1.6.6
 Release:        0
 Summary:        Command runner à la Make using Guile Scheme
 License:        MIT
@@ -101,6 +101,8 @@ install -D -m 0644 man/maak.1 %{buildroot}%{_mandir}/man1/maak.1
 %{_mandir}/man1/maak.1%{?ext_man}
 
 %changelog
+* Wed Dec 02 2026 Josep Bigorra <jjbigorra@gmail.com> - 1.6.6
+- The channel is pinned at jointhefreeworld 2.0.10, which carries guile-dokgen 0.23.8: a reference page asks for its manual's index once for the page rather than once per definition.
 * Wed Dec 02 2026 Josep Bigorra <jjbigorra@gmail.com> - 1.6.5
 - The generated chapter's index and its bundled Mermaid renderer are copied beside the page, so a published API reference no longer 404s on dokgen-index.json or dokgen-mermaid.js.
 * Wed Dec 02 2026 Josep Bigorra <jjbigorra@gmail.com> - 1.6.4
