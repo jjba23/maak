@@ -975,6 +975,7 @@ over general advice, and the narrowest rule here wins over the broadest.
     ("docs/installation.org" . "([0-9]+\\.[0-9]+\\.[0-9]+)")
     ("man/maak.1" . "([0-9]+\\.[0-9]+\\.[0-9]+)")
     ("packaging/arch/PKGBUILD" . "pkgver=([0-9]+\\.[0-9]+\\.[0-9]+)")
+    ("packaging/homebrew/Formula/maak.rb" . "refs/tags/v([0-9]+\\.[0-9]+\\.[0-9]+)\\.tar\\.gz")
     ("packaging/opensuse/maak.spec" . "Version:[ \\t]+([0-9]+\\.[0-9]+\\.[0-9]+)")
     ("packaging/voidlinux/template" . "version=([0-9]+\\.[0-9]+\\.[0-9]+)")))
 
