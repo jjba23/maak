@@ -1,3 +1,9 @@
+maak (1.6.5-1) unstable; urgency=medium
+
+  * The generated chapter's index and its bundled Mermaid renderer are copied beside the page, so a published API reference no longer 404s on dokgen-index.json or dokgen-mermaid.js.
+
+ -- Josep Bigorra <jjbigorra@gmail.com>  Wed, 02 Dec 2026 14:57:08 +0100
+
 maak (1.6.4-1) unstable; urgency=medium
 
   * Builds against Guix master at ecbebf72 and the channel that carries jointhefreeworld 2.0.9; nothing else changed.

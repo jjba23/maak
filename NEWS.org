@@ -12,6 +12,12 @@ This project adheres loosely to [[https://semver.org/spec/v2.0.0.html][Semantic 
 
 *[Released]*
 
+** v1.6.5 (2026-12-02)
+
+*** Changed
+
+- The generated chapter's index and its bundled Mermaid renderer are copied beside the page, so a published API reference no longer 404s on dokgen-index.json or dokgen-mermaid.js.
+
 ** v1.6.4 (2026-12-02)
 
 *** Changed
