@@ -14,7 +14,7 @@ arguments) and `maak --plan --json TASK` (what a task would execute: `kind`,
 ## Start here
 
 - [Quick start](https://raw.githubusercontent.com/jjba23/maak/trunk/docs/quick-start.org): your first Maak file, eight steps from a module to a dry run.
-- [Tasks](https://raw.githubusercontent.com/jjba23/maak/trunk/docs/tasks.org): how a procedure becomes a task, what `#:export` hides, how arguments arrive, how `--list` lays docstrings out.
+- [Tasks](https://raw.githubusercontent.com/jjba23/maak/trunk/docs/tasks.org): how a procedure becomes a task, what `#:export` hides, how arguments arrive, how a task skips work it already did, how `--list` lays docstrings out.
 - [The command line](https://raw.githubusercontent.com/jjba23/maak/trunk/docs/cli.org): every option, the grammar of tasks and arguments, environment files, load paths.
 - [The built-in toolkit](https://raw.githubusercontent.com/jjba23/maak/trunk/docs/builtins.org): `run`, pipelines, background jobs, file helpers, `task-error`, string helpers, gettext.
 - [Plans, watches and explanations](https://raw.githubusercontent.com/jjba23/maak/trunk/docs/inspect.org): the typed plan behind `--plan`, its two JSON shapes, and what `explain` reports.

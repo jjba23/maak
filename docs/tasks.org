@@ -166,6 +166,119 @@ maak tidy
 
 A dependency that names no task of the file, and a cycle, are errors before anything runs — ~dependency cycle: a -> b -> a~ says which tasks the cycle runs through. A task named twice is run once, and a dependency two tasks share runs once before the first of them.
 
+* Skipping work that is already done
+:PROPERTIES:
+:CUSTOM_ID: skipping
+:END:
+
+maak runs the task it was asked for. There is no target graph and no timestamp
+comparison behind a run, and ~#:depends~ orders a run without ever deciding that
+a task may be left out. A task that wants to skip work says so itself, because
+the value that means "nothing changed" is the project's to name.
+
+The shape is three steps: compute one value that describes what the task reads,
+compare it with the one the last run wrote down, and do the work only when the
+two differ. A hash of the input files is the usual value, and the file beside
+the output is where the last one is kept:
+
+#+begin_src scheme
+(define-module (maak)
+  #:use-module (maak maak)
+  #:export (build clean))
+
+;; Every file the archive is made from; a new input means a new line here.
+(define sources '("src/app.scm" "src/util.scm" "README.org"))
+
+;; The hash the last build stood on, written beside the archive it describes.
+(define stamp "dist/.sources.sha256")
+
+(define (sources-hash)
+  "Return the sha256 of every file in SOURCES, names and contents alike."
+  (capture (string-append "sha256sum -- "
+                          (string-join (map shell-quote sources) " "))))
+
+(define (build)
+  "Pack dist/app.tar.gz, unless SOURCES are the ones the last build packed."
+  (let ((current (sources-hash)))
+    (if (equal? current (read-file stamp))
+        (log-info "build: dist/app.tar.gz is up to date\n")
+        (begin
+          (mkdir-p "dist")
+          (run (list "tar" "-czf" "dist/app.tar.gz" "src" "README.org"))
+          (unless (dry-run?)
+            (write-file stamp current))))))
+
+(define (clean)
+  "Remove the archive, and the hash that says it is current."
+  (run (list "rm" "-rf" "dist")))
+#+end_src
+
+The second run reads the tree and finds the hash it wrote, so it says so and
+packs nothing.  Editing one source changes the hash and the archive is packed
+again:
+
+#+begin_src shell
+maak build          # packs dist/app.tar.gz and records the hash of SOURCES
+maak build          # build: dist/app.tar.gz is up to date
+$EDITOR src/util.scm
+maak build          # packs again: one of the files SOURCES names is different
+#+end_src
+
+~clean~ is what makes the skip optional. There is no ~-B~, and there is nothing
+to bypass in maak: the force is whatever removes the stamp, and the task already
+knows how.
+
+** What to hash, and what not to
+
+- *Hash the inputs, not the output.* A hash of ~dist/app.tar.gz~ answers "has
+  anyone edited this file", which is a different question from the one the task
+  is asking. Hash what the task reads.
+- *A hash rather than an age.* An mtime also changes when a checkout, a copy or
+  a ~rsync~ rewrites a file nothing has edited, and it does not change when a
+  file's content is swapped back to what it was. The hash of the content does
+  not have either problem.
+- *Quote every path.* ~shell-quote~ is what keeps ~src/my file.scm~ one
+  argument in the command line ~capture~ builds from strings.
+- *Keep the stamp out of the repository.* It describes one machine's last run,
+  so it goes beside the output, and the directory that holds it goes in
+  ~.gitignore~ with the rest of the build's results.
+- *A dry run sees no hash.* Under ~-n~ and ~--plan~ no command runs, so
+  ~capture~ prints what it would run and returns the empty string. The values a
+  check compares in a dry run are therefore empty, which can land on either
+  answer: an empty hash matches no stamp, while two values that were both
+  captured match each other. ~(unless (dry-run?) ...)~ around ~write-file~ is
+  what keeps that empty string from replacing a real hash, and what a dry run
+  decides about the work is not evidence about a real run.
+
+** A hash is not the only condition
+
+The condition is a Scheme expression, so it can be whatever actually decides
+that the work is needed.  The three steps stay the same and only the value
+changes -- here it is the commit the server says it is serving:
+
+#+begin_src scheme
+(define (deploy)
+  "Ship build/ to the site, unless it already serves this commit."
+  (let ((mine (string-trim-both (capture "git rev-parse --short HEAD")))
+        (served (string-trim-both
+                 (capture "ssh site cat /srv/www/.revision"))))
+    (if (string=? mine served)
+        (log-info "deploy: the server already serves ~a\n" mine)
+        (begin
+          (unless (dry-run?)
+            (write-file "build/.revision" (string-append mine "\n")))
+          (run (list "rsync" "-a" "build/" "site:/srv/www/"))))))
+#+end_src
+
+A row in a database, a header from a server and a hash of the inputs are one
+mechanism with a different way of asking "is this still the work that was
+needed".  None of them is a cache maak keeps: the value lives in the project,
+where the task can read it, show it to a person and delete it.
+
+When the inputs are files and their age is the question, ~up-to-date?~,
+~compile-objects #:incremental?~ and a compiler's dependency file already
+answer it; see [[file:c-and-cpp.org][C, C++ and Make/Automake]].
+
 * How ~--list~ lays out docstrings
 
 The docstring of a task is its documentation. ~maak --list~ prints it in the column the widest name in the file leaves, so the documentation of every task starts in the same place:

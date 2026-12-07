@@ -150,7 +150,9 @@ pkg-config.
 
 Make decides whether a recipe runs by comparing timestamps.  maak leaves that
 decision to the task, because the condition may be a hash, a row or a network
-check rather than an mtime.  For a C build, the condition usually is an mtime:
+check rather than an mtime; [[file:tasks.org::#skipping][Skipping work that is
+already done]] writes that out for a list of files.  For a C build, the
+condition usually is an mtime:
 
 #+begin_src scheme
 (unless (up-to-date? object (list source "include/config.h"))
