@@ -12,6 +12,12 @@ This project adheres loosely to [[https://semver.org/spec/v2.0.0.html][Semantic 
 
 *[Released]*
 
+** v1.6.7 (2026-12-07)
+
+*** Changed
+
+- The guide now shows how a task skips work it already did: the hash of its inputs, the stamp it keeps beside the output, and the two traps a dry run and an mtime put in the way.  Nothing in the library, the command line or a file format changes.
+
 ** v1.6.6 (2026-12-02)
 
 *** Changed

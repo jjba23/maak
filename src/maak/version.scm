@@ -29,7 +29,7 @@
                          print-version))
 
 (define maak-version
-  "1.6.6")
+  "1.6.7")
 
 (define maak-homepage
   "https://github.com/jjba23/maak")
