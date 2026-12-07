@@ -1,3 +1,9 @@
+maak (1.6.8-1) unstable; urgency=medium
+
+  * Pin Guix master and the channel that carries jointhefreeworld 2.0.14, relock the flake inputs, and pin the checksum of the v1.6.7 archive.
+
+ -- Josep Bigorra <jjbigorra@gmail.com>  Mon, 07 Dec 2026 17:42:02 +0100
+
 maak (1.6.7-1) unstable; urgency=medium
 
   * The guide now shows how a task skips work it already did: the hash of its inputs, the stamp it keeps beside the output, and the two traps a dry run and an mtime put in the way.  Nothing in the library, the command line or a file format changes.

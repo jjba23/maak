@@ -16,7 +16,7 @@
 #
 
 Name:           maak
-Version:        1.6.7
+Version:        1.6.8
 Release:        0
 Summary:        Command runner à la Make using Guile Scheme
 License:        MIT
@@ -101,6 +101,8 @@ install -D -m 0644 man/maak.1 %{buildroot}%{_mandir}/man1/maak.1
 %{_mandir}/man1/maak.1%{?ext_man}
 
 %changelog
+* Mon Dec 07 2026 Josep Bigorra <jjbigorra@gmail.com> - 1.6.8
+- Pin Guix master and the channel that carries jointhefreeworld 2.0.14, relock the flake inputs, and pin the checksum of the v1.6.7 archive.
 * Mon Dec 07 2026 Josep Bigorra <jjbigorra@gmail.com> - 1.6.7
 - The guide now shows how a task skips work it already did: the hash of its inputs, the stamp it keeps beside the output, and the two traps a dry run and an mtime put in the way.  Nothing in the library, the command line or a file format changes.
 * Wed Dec 02 2026 Josep Bigorra <jjbigorra@gmail.com> - 1.6.6
