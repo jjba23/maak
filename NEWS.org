@@ -12,6 +12,18 @@ This project adheres loosely to [[https://semver.org/spec/v2.0.0.html][Semantic 
 
 *[Released]*
 
+** v1.6.9 (2026-12-08)
+
+*** Changed
+
+- A Debian or Ubuntu build no longer hands Guile's compiled modules to
+  dpkg-shlibdeps, which read each of them as a shared object it could not parse,
+  printed an objdump error for each, and computed no dependency at all: the recipe
+  keeps them out of it, and the package names the Guile it needs instead of an
+  undefined ${shlibs:Depends}.  Suggests no longer names tar, which is Essential.
+  The guide says why the build log is quiet, and what the one error Ubuntu's
+  lintian still reports means.
+
 ** v1.6.8 (2026-12-07)
 
 *** Changed

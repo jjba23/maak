@@ -16,7 +16,7 @@
 #
 
 Name:           maak
-Version:        1.6.8
+Version:        1.6.9
 Release:        0
 Summary:        Command runner à la Make using Guile Scheme
 License:        MIT
@@ -101,6 +101,14 @@ install -D -m 0644 man/maak.1 %{buildroot}%{_mandir}/man1/maak.1
 %{_mandir}/man1/maak.1%{?ext_man}
 
 %changelog
+* Tue Dec 08 2026 Josep Bigorra <jjbigorra@gmail.com> - 1.6.9
+- A Debian or Ubuntu build no longer hands Guile's compiled modules to
+  dpkg-shlibdeps, which read each of them as a shared object it could not parse,
+  printed an objdump error for each, and computed no dependency at all: the recipe
+  keeps them out of it, and the package names the Guile it needs instead of an
+  undefined ${shlibs:Depends}.  Suggests no longer names tar, which is Essential.
+  The guide says why the build log is quiet, and what the one error Ubuntu's
+  lintian still reports means.
 * Mon Dec 07 2026 Josep Bigorra <jjbigorra@gmail.com> - 1.6.8
 - Pin Guix master and the channel that carries jointhefreeworld 2.0.14, relock the flake inputs, and pin the checksum of the v1.6.7 archive.
 * Mon Dec 07 2026 Josep Bigorra <jjbigorra@gmail.com> - 1.6.7

@@ -1,3 +1,15 @@
+maak (1.6.9-1) unstable; urgency=medium
+
+  * A Debian or Ubuntu build no longer hands Guile's compiled modules to
+  dpkg-shlibdeps, which read each of them as a shared object it could not parse,
+  printed an objdump error for each, and computed no dependency at all: the recipe
+  keeps them out of it, and the package names the Guile it needs instead of an
+  undefined ${shlibs:Depends}.  Suggests no longer names tar, which is Essential.
+  The guide says why the build log is quiet, and what the one error Ubuntu's
+  lintian still reports means.
+
+ -- Josep Bigorra <jjbigorra@gmail.com>  Tue, 08 Dec 2026 09:16:22 +0100
+
 maak (1.6.8-1) unstable; urgency=medium
 
   * Pin Guix master and the channel that carries jointhefreeworld 2.0.14, relock the flake inputs, and pin the checksum of the v1.6.7 archive.
