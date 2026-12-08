@@ -16,7 +16,7 @@ class Maak < Formula
   desc "Command runner à la Make using Guile Scheme"
   homepage "https://github.com/jjba23/maak"
   url "https://github.com/jjba23/maak/archive/refs/tags/v1.6.9.tar.gz"
-  sha256 "df4480b36b12ee2819c062b22e71832c2d2915b18e57e6f80a0397b9629fb9f8"
+  sha256 "83081718e68360a5f06727b39c0e6a697cfcff863e9c579ba51dab00ebcddbb8"
   license "MIT"
 
   depends_on "coreutils"
