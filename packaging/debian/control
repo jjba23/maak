@@ -17,12 +17,10 @@ Package: maak
 Architecture: any
 Depends:
  ${misc:Depends},
- ${shlibs:Depends},
  guile-3.0,
 Suggests:
  curl,
  git,
- tar,
  unzip,
  zip,
 Description: command runner whose task list is a Guile Scheme file

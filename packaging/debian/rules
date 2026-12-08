@@ -83,6 +83,12 @@ override_dh_auto_install:
 	env -u GUILE_LOAD_PATH -u GUILE_LOAD_COMPILED_PATH \
 	  ./debian/maak/usr/bin/maak --completion bash > /dev/null
 
+# A byte-compiled module is an ELF object whose dynamic section only Guile's
+# loader reads, so objdump cannot make sense of it: dpkg-shlibdeps printed an
+# error per module and computed nothing.  The one program here is a script, and
+# control names the Guile it needs, so there is no shared library to depend on.
+override_dh_shlibdeps:
+
 override_dh_missing:
 	dh_missing --fail-missing
 

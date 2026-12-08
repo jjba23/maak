@@ -180,6 +180,13 @@ sudo dpkg -i ../maak_*.deb
 maak --version
 #+end_src
 
+Guile's compiled modules are ELF objects that only Guile's loader can read, so
+the recipe keeps them out of ~dpkg-shlibdeps~ rather than let it print an
+~objdump~ error per module.  On Ubuntu, lintian also reports
+~bad-distribution-in-changes-file unstable~: the changelog is addressed to
+Debian's unstable, and Ubuntu's suite list does not carry it.  The same tree
+built on Debian does not say it.
+
 The two checks a Debian developer runs, both of which work here without a
 change to the packaging:
 
