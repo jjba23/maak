@@ -18,7 +18,7 @@
 Name:           maak
 Version:        1.6.10
 Release:        0
-Summary:        Command runner ?? la Make using Guile Scheme
+Summary:        Command runner à la Make using Guile Scheme
 License:        MIT
 URL:            https://github.com/jjba23/maak
 Source0:        %{name}-%{version}.tar.gz

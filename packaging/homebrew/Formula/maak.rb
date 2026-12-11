@@ -1,7 +1,7 @@
 # maak
 #
 # SPDX-License-Identifier: MIT
-# Copyright ?? Josep Bigorra <jjbigorra@gmail.com>
+# Copyright © Josep Bigorra <jjbigorra@gmail.com>
 
 # A formula, not a cask and not a gem: maak is a command-line program written in
 # Guile.  A cask installs a prebuilt macOS bundle, which maak is not, and a gem
@@ -13,7 +13,7 @@
 # after each release, the one thing no release task can know, exactly as the
 # Arch recipe's is.
 class Maak < Formula
-  desc "Command runner ?? la Make using Guile Scheme"
+  desc "Command runner à la Make using Guile Scheme"
   homepage "https://github.com/jjba23/maak"
   url "https://github.com/jjba23/maak/archive/refs/tags/v1.6.10.tar.gz"
   sha256 "83081718e68360a5f06727b39c0e6a697cfcff863e9c579ba51dab00ebcddbb8"

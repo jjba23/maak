@@ -8,9 +8,9 @@
 
 * Requirements
 
-- *GNU Guile 3.0 or newer* ??? maak is written in Guile Scheme and runs wherever Guile 3.0 runs.
-- *~bash~, ~coreutils~ and ~util-linux~* ??? for the ~scripts/maak~ launcher
-- *Tested on GNU/Linux but works anywhere Guile works* ??? the library itself is portable Scheme, but GNU/Linux is where it is built, packaged and exercised.
+- *GNU Guile 3.0 or newer* — maak is written in Guile Scheme and runs wherever Guile 3.0 runs.
+- *~bash~, ~coreutils~ and ~util-linux~* — for the ~scripts/maak~ launcher
+- *Tested on GNU/Linux but works anywhere Guile works* — the library itself is portable Scheme, but GNU/Linux is where it is built, packaged and exercised.
 - *Optional:* [[https://guix.gnu.org/][GNU Guix]] for reproducible environments (heartily recommended), or [[https://nixos.org/][Nix]] if that is your house.
 - *Optional tool modules:* ~git~, ~tar~ and ~zip~/ ~unzip~ for ~(maak git)~ and ~(maak archive)~; ~curl~ or ~wget~ for ~(maak net)~; ~podman~ or ~docker~ (and a Compose implementation) for ~(maak container)~; ~niri~ for ~(maak niri)~. Only the module that calls one needs it, and a missing program is reported as a missing program.
 - *Root escalation:* ~sudo~ or ~doas~, whichever the machine has, is used by ~#:sudo?~; neither is required unless a task asks for root.
@@ -98,7 +98,7 @@ Prebuilt images live on Docker Hub:
 
 https://hub.docker.com/repository/docker/jjba23/maak/general
 
-You can also build one yourself with ~guix pack~ ??? see the ~package-docker~ task in ~maak.scm~ ??? and load the tarball with ~podman load < my.tar.gz~.
+You can also build one yourself with ~guix pack~ — see the ~package-docker~ task in ~maak.scm~ — and load the tarball with ~podman load < my.tar.gz~.
 
 Run maak from the container, binding your filesystem so your Maak file is visible:
 
@@ -110,7 +110,7 @@ docker container run -v /home/joe:/home/joe \
 
 * openSUSE and other RPM distributions
 
-~maak~ is packaged on OBS: https://build.opensuse.org/package/show/devel:tools:building/maak ??? download it there, or add the Zypper repository.
+~maak~ is packaged on OBS: https://build.opensuse.org/package/show/devel:tools:building/maak — download it there, or add the Zypper repository.
 
 To build the RPM locally on Tumbleweed, install the packaging tools and set up the developer directories (see also the ~rpm-build~ task):
 
@@ -140,7 +140,7 @@ sudo zypper install ~/rpmbuild/RPMS/x86_64/maak-1.6.10-0.x86_64.rpm
 maak --help
 #+end_src
 
-* Debian and Ubuntu ????
+* Debian and Ubuntu 🧪
 
 maak is not in Debian yet, so the archive is built from ~packaging/debian~,
 which is a complete source package: a ~control~ file whose build depends on

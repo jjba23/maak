@@ -160,25 +160,32 @@ permissions are to change."
   "Return the contents of FILE as a string.
 
 When the file does not exist, DEFAULT is returned instead of raising; this
-keeps a task from having to guard every optional file with `file-exists?'."
+keeps a task from having to guard every optional file with `file-exists?'.
+
+The file is read as UTF-8 by name.  A guide, a changelog and a release note
+are written in a language rather than in ASCII, and a machine where no UTF-8
+locale is installed has Guile fall back to one character per byte: read through
+that fallback, every accented letter comes back as two or three question marks,
+and a task that writes the text back rewrites the file without them."
   (if (file-exists? file)
-      (call-with-input-file file get-string-all)
+      (call-with-input-file file get-string-all #:encoding "UTF-8")
       default))
 
 (define* (write-file file content #:key (append? #f) (mkdir-parents? #t))
   "Write CONTENT to FILE, creating its directory first when needed.
 
 With APPEND? #t the content is added to the end of FILE rather than replacing
-it."
+it.  The file is written as UTF-8 by name, for the reason `read-file' gives."
   (let ((dir (dirname file)))
     (when (and mkdir-parents?
                (not (string=? dir "."))
                (not (file-exists? dir)))
       (mkdir-p dir)))
-  (let ((port (open-file file (if append? "a" "w"))))
+  (let ((port (open-file file (if append? "a" "w") #:encoding "UTF-8")))
     (display content port)
     (close-port port))
   file)
+
 
 (define* (install-file source destination
                        #:key (mode "644") (verbose? #f) (expand? #f))

@@ -100,6 +100,24 @@
                                  (read-file file))))
                  (delete-file-recursively dir)
                  (assert-equal #:expect "onetwo" #:got content)))
+         ;; A guide, a changelog and a release note are written in a language,
+         ;; not in ASCII, and the machine that writes them is not promised a
+         ;; UTF-8 locale: where none is installed Guile falls back to one
+         ;; character per byte, and every accented letter or em dash comes back
+         ;; as question marks.  The file is read and written as UTF-8 by name so
+         ;; that the locale cannot decide what a file says.
+         (test "a file keeps its characters whatever the locale says"
+               (let* ((dir (scratch-directory "encoding"))
+                      (file (string-append dir "/a.org"))
+                      (before (setlocale LC_ALL))
+                      (content (dynamic-wind
+                                    (lambda () (setlocale LC_ALL "C"))
+                                    (lambda ()
+                                      (write-file file "café — 📰")
+                                      (read-file file))
+                                    (lambda () (setlocale LC_ALL before)))))
+                 (delete-file-recursively dir)
+                 (assert-equal #:expect "café — 📰" #:got content)))
          (test "read-file returns its default for a missing file"
                (assert-equal #:expect "fallback"
                              #:got (read-file (missing-file-path)
