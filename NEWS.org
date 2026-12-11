@@ -12,6 +12,12 @@ This project adheres loosely to [[https://semver.org/spec/v2.0.0.html][Semantic 
 
 *[Released]*
 
+** v1.6.11 (2026-12-11)
+
+*** Changed
+
+- Reading and writing a file is UTF-8 by name, so a machine without a UTF-8 locale no longer replaces the accented letters and em dashes of a changelog or a version source with question marks when a task rewrites it.
+
 ** v1.6.10 (2026-12-11)
 
 *** Changed
