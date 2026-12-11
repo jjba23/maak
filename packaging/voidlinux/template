@@ -1,18 +1,18 @@
 # Template file for 'maak'
 #
 # SPDX-License-Identifier: MIT
-# Copyright © Josep Bigorra <jjbigorra@gmail.com>
+# Copyright ?? Josep Bigorra <jjbigorra@gmail.com>
 #
 # A Maak file is Guile Scheme and the launcher is bash, so the runtime needs
 # both, plus the userland the launcher calls: `getopt' from util-linux and the
 # coreutils programs `dirname', `readlink' and `date'.
 pkgname=maak
-version=1.6.9
+version=1.6.10
 revision=1
 depends="bash coreutils guile util-linux"
 # `guild' byte-compiles the modules at build time, and it ships with Guile.
 hostmakedepends="guile"
-short_desc="Command runner à la Make using Guile Scheme"
+short_desc="Command runner ?? la Make using Guile Scheme"
 maintainer="Josep Bigorra <jjbigorra@gmail.com>"
 license="MIT"
 homepage="https://github.com/jjba23/maak"

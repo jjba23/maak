@@ -1,13 +1,13 @@
 # maak
 #
 # SPDX-License-Identifier: MIT
-# Copyright © Josep Bigorra <jjbigorra@gmail.com>
+# Copyright ?? Josep Bigorra <jjbigorra@gmail.com>
 
 # Maintainer: Josep Bigorra <jjbigorra@gmail.com>
 pkgname=maak
-pkgver=1.6.9
+pkgver=1.6.10
 pkgrel=1
-pkgdesc="Command runner à la Make using Guile Scheme"
+pkgdesc="Command runner ?? la Make using Guile Scheme"
 arch=('any')
 url="https://github.com/jjba23/maak"
 license=('MIT')

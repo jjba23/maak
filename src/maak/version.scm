@@ -1,7 +1,7 @@
 ;; maak
 ;;
 ;; SPDX-License-Identifier: MIT
-;; Copyright © Josep Bigorra <jjbigorra@gmail.com>
+;; Copyright ?? Josep Bigorra <jjbigorra@gmail.com>
 
 ;;; Commentary:
 ;;
@@ -29,7 +29,7 @@
                          print-version))
 
 (define maak-version
-  "1.6.9")
+  "1.6.10")
 
 (define maak-homepage
   "https://github.com/jjba23/maak")
