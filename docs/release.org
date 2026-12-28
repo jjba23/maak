@@ -1,0 +1,201 @@
+#+title: Cutting a release
+#+author: Josep Bigorra
+#+email: jjbigorra@gmail.com
+#+options: toc:nil
+#+language: en
+
+[[file:index.org][Documentation index]]
+
+Every repository of this family cuts its releases the same way: the version is
+written by hand once, in a version source, and the files that cannot read a
+Scheme module carry a copy that a task rewrites. ~(maak release)~ is that ritual
+as a module. What a repository keeps in its own Maak file is the data -- its
+name, where its version is written, which files carry a copy, which changelogs
+it keeps and which tasks have to pass -- and everything that reads, rewrites,
+commits, tags and publishes is here.
+
+#+begin_src scheme
+(define-module (maak)
+  #:declarative? #t
+  #:export (version version-check sync-version release)
+  #:use-module (maak maak))
+
+(define gagn-release
+  (release-config
+   #:package-name "gagn"
+   #:version-source "Cargo.toml"
+   #:version-source-pattern
+   "\\[package\\][^[]*version = \"([0-9]+\\.[0-9]+\\.[0-9]+)\""
+   #:version-copies
+   '(("README.org" . "([0-9]+\\.[0-9]+\\.[0-9]+)")
+     ("default.nix" . "version[ \t]*=[ \t]*\"([0-9]+\\.[0-9]+\\.[0-9]+)\"")
+     ("packaging/arch/PKGBUILD" . "pkgver=([0-9]+\\.[0-9]+\\.[0-9]+)"))
+   #:changelog-file "NEWS.org"
+   #:changelog-level "**"
+   #:release-gate '("check")
+   #:version-refresh '("cargo" "update" "--workspace" "--offline")))
+
+(define (version)
+  "Print the version this checkout would be released as."
+  (release-print-version gagn-release))
+
+(define (version-check)
+  "Check that every file that names the version names the same one."
+  (release-check-version gagn-release))
+
+(define (sync-version)
+  "Write the version source's version into every file that carries a copy."
+  (release-sync-version gagn-release))
+
+(define* (release #:optional version notes)
+  "Cut a release: the copies, the notes, the gate, the commit, the tag, the push."
+  (release-cut gagn-release version notes))
+#+end_src
+
+* The four tasks
+:PROPERTIES:
+:CUSTOM_ID: tasks
+:END:
+
+The four procedures above are the tasks a repository exposes on the command
+line, and each one is a single call into the module. The names are the Maak
+file's -- a repository is free to call them ~ship~ or ~publish~, or to add a
+~release-dry~ of its own -- and the docstrings are what ~maak --list~ prints.
+
+| Task           | What it does                                                          |
+|----------------+-----------------------------------------------------------------------|
+| ~version~        | Print the name and the version the checkout would be released as.     |
+| ~version-check~  | Fail when a copy disagrees with the version source, naming each copy. |
+| ~sync-version~   | Write the version into every copy, refresh what records it, rename.   |
+| ~release~        | The whole ritual, from the copies to the release on the forge.        |
+
+~maak release 1.2.0 "the parser now reports line numbers"~ moves the version to
+~1.2.0~, writes the notes, runs the gate, commits, tags, pushes and opens the
+release. ~maak release~ without a version releases the one already written.
+
+* The version is written once
+:PROPERTIES:
+:CUSTOM_ID: version
+:END:
+
+~#:version-source~ is the file the version is written by hand in, and
+~#:version-source-pattern~ the regexp whose first group is the version there.
+A repository that writes its version nowhere -- one whose version is its newest
+tag -- leaves the source out, and then ~maak release 1.2.0~ moves the version by
+tagging it.
+
+Every other file that names the version is a *copy* in ~#:version-copies~: a
+file and the regexp that finds the version in it, the version being the first
+group. Only the captured span is ever rewritten, so the spec's alignment, the
+manual page's quoting and the installation page's wording stay the file's
+business:
+
+#+begin_src scheme
+(release-rewrite gagn-release
+                 "pkgver=([0-9]+\\.[0-9]+\\.[0-9]+)"
+                 "pkgver=1.0.0\n"
+                 "1.2.3")
+@result{} "pkgver=1.2.3\n"
+#+end_src
+
+A copy whose pattern stops matching is reported rather than skipped: a version
+check that silently checked nothing is how a recipe ships two releases behind.
+
+Three files sort themselves out once the version is written:
+
+- ~#:version-refresh~ is a command that *regenerates* a file that records the
+  version rather than carrying a copy of it -- a lock file naming the package's
+  own version, say -- and it runs after the copies are written.  Empty for a
+  repository that has no such file.
+- ~#:version-paths~ lists the directories whose *file names* carry the version
+  (a badge that shows it), each as a directory and the prefix the name carries,
+  and ~sync-version~ renames them.  Rewriting the references without renaming
+  the file would leave a link to nothing.
+- ~#:changelog-file~, ~#:debian-changelog-file~ and ~#:spec-file~ name the
+  three notes a release can write, and each is left out for a repository that
+  keeps none.
+
+* The shape of a version
+:PROPERTIES:
+:CUSTOM_ID: shape
+:END:
+
+~#:version-shape~ is the regexp a version is made of, and every pattern the
+module builds -- the one a badge's name matches, the one a version is checked
+against, the one a release heading carries -- is built from it. The default is
+three dot-separated numbers, which is every release of this family but one:
+
+#+begin_src scheme
+(release-config #:package-name "free-alacarte"
+                #:version-shape "[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+")
+#+end_src
+
+* The words a release carries
+:PROPERTIES:
+:CUSTOM_ID: notes
+:END:
+
+~#:changelog-level~ is the Org level the release headings are written at
+(~"**"~ in the guide, ~"*"~ in a file whose news is a flat list), and the entry
+is written above the newest heading, dated today:
+
+#+begin_src org
+** v1.2.3 (2026-12-29)
+
+*** Changed
+
+- the parser now reports line numbers
+#+end_src
+
+A Markdown changelog writes its subheading with a hash instead -- ~### Changed~
+under ~## 1.2.3~ -- and the module takes the character from the file's
+extension, so a repository says ~#:changelog-file "CHANGELOG.md"~ and nothing
+more. A changelog whose first release heading the task cannot find is an error
+with a hint about the shape of one, rather than a release whose notes went
+nowhere.
+
+The notes are what ~maak release~ is told: a sentence, or the name of a file
+that holds them, which is read from the tree. Notes nobody wrote say that what
+changed was the version. The same words go into the Debian changelog entry
+(signed by the committer git names, dated as ~date -R~ spells it), under the
+recipe's ~%changelog~ header, and into the body of the release on the forge.
+
+* The gate, the commit, the tag, the push
+:PROPERTIES:
+:CUSTOM_ID: publish
+:END:
+
+~#:release-gate~ names the tasks of the Maak file that have to pass before the
+release is committed, in the order they are named -- commonly ~'("check")~ or
+~'("test")~, each started as ~maak TASK~ so the gate runs the same file a user
+would.
+
+A release refuses to start on a worktree that is not clean: the release commit
+has to be the release, not everything a reader happened to have in progress. It
+commits with ~git commit --allow-empty --all~, tags the commit ~vX.Y.Z~ with an
+annotated tag, pushes the branch and the tag, and then either opens the release
+on the forge with ~gh release create~ or, when ~#:release-by-workflow?~ is #t,
+leaves that to the tag workflow and says so.
+
+The commit is made with ~--all~, which stages tracked changes only, so a badge
+that ~sync-version~ renamed -- a new file where a tracked one was deleted --
+would be left out. The directories named in ~#:version-paths~ are staged on
+their own, before the commit, which is what puts the renamed badge in the
+release.
+
+A version whose tag already exists is refused rather than retagged, and a
+release whose gate fails is not committed at all: the copies are written, and
+nothing is tagged until the gate has passed.
+
+* Why a repository sometimes keeps the block instead
+:PROPERTIES:
+:CUSTOM_ID: inline
+:END:
+
+A Maak file is loaded by whatever ~maak~ is installed, which may be older than
+the checkout it is reading. A repository that has to start under an installed
+maak too old to carry this module keeps the ritual in its own Maak file, and
+that copy is then the one that runs. The data above is what such a copy reads
+either way: the version comes from the checkout's version source or its newest
+tag, never from the library, so a release cut under an older maak still writes
+the checkout's number.

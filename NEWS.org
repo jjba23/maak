@@ -12,6 +12,40 @@ This project adheres loosely to [[https://semver.org/spec/v2.0.0.html][Semantic 
 
 *[Released]*
 
+** v1.7.0 (2026-12-29)
+
+*** Added
+
+- ~(maak release)~, re-exported by ~(maak maak)~: the release ritual the sibling
+  repositories had each copied into their Maak files, as a module.  A repository
+  writes a ~release-config~ -- its name, its version source and the pattern that
+  finds the version there, the files that carry a copy and the patterns that
+  find it in them, the changelogs, the gate, the directories whose file names
+  carry the version and the command that regenerates a lock file -- and four
+  task bodies call into it: ~release-print-version~, ~release-check-version~,
+  ~release-sync-version~ and ~release-cut~.  The steps between them are exported
+  too (~release-disagreements~, ~release-rewrite~, ~release-stale-names~,
+  ~release-rename!~, ~release-sync-copies!~, ~release-changelog!~,
+  ~release-debian!~, ~release-spec!~, ~release-body~, ~release-gate!~,
+  ~release-commit!~, ~release-tag!~, ~release-publish!~), so a task can ask a
+  question without running the whole release.
+- ~#:version-shape~ names the regexp a version is made of, and every pattern the
+  module builds is built from it: a project that numbers its releases in four
+  parts (~1.2.3.4~) says so once instead of hand-editing each copy of the ritual,
+  where the rewrite and the badge rename had drifted to their own shapes.
+- The Markdown changelog marker follows the file's name: a ~CHANGELOG.md~ gets a
+  ~### Changed~ subheading under its ~##~ release heading, an Org file a
+  ~*** Changed~ under ~**~.
+- A release stages the directories whose files carry the version before it
+  commits, so a badge the release renamed is in the release commit rather than
+  left behind as a deleted file and an untracked one.  Three of the copied
+  rituals had fixed this and the rest had not.
+- A release configuration is checked where it is built: a pattern Guile cannot
+  compile, a version source with no pattern to read it, a gate that is not a
+  list of task names and a rename that is not a directory and a prefix are
+  reported while the Maak file loads rather than halfway through a release.
+- ~docs/release.org~.
+
 ** v1.6.11 (2026-12-11)
 
 *** Changed

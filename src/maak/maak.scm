@@ -43,6 +43,7 @@
   #:use-module (maak net)
   #:use-module (maak sift)
   #:use-module (maak veritas)
+  #:use-module (maak release)
   #:re-export (log-message log-info
                            log-error
                            log-separator
@@ -625,6 +626,46 @@
                            veritas-test-argv
                            veritas-shell-command
                            veritas-test
+                           ;; ====== Releases ======
+                           release-config
+                           release-config?
+                           release-config-package-name
+                           release-config-version-source
+                           release-config-version-source-pattern
+                           release-config-version-copies
+                           release-config-changelog-file
+                           release-config-changelog-level
+                           release-config-debian-changelog-file
+                           release-config-spec-file
+                           release-config-release-gate
+                           release-config-by-workflow?
+                           release-config-version-paths
+                           release-config-version-refresh
+                           release-config-version-shape
+                           release-version
+                           release-rewrite
+                           release-disagreements
+                           release-stale-names
+                           release-rename!
+                           release-sync-copies!
+                           release-refresh!
+                           release-notes-text
+                           release-changelog-heading
+                           release-changelog-entry
+                           release-changelog!
+                           release-debian-entry
+                           release-debian!
+                           release-spec-entry
+                           release-spec!
+                           release-body
+                           release-gate!
+                           release-commit!
+                           release-tag!
+                           release-publish!
+                           release-print-version
+                           release-check-version
+                           release-sync-version
+                           release-cut
                            ;; ====== Version ======
                            maak-version
                            maak-version-string
