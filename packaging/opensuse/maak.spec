@@ -16,7 +16,7 @@
 #
 
 Name:           maak
-Version:        1.6.11
+Version:        1.7.0
 Release:        0
 Summary:        Command runner à la Make using Guile Scheme
 License:        MIT
@@ -101,6 +101,8 @@ install -D -m 0644 man/maak.1 %{buildroot}%{_mandir}/man1/maak.1
 %{_mandir}/man1/maak.1%{?ext_man}
 
 %changelog
+* Tue Dec 29 2026 Josep Bigorra <jjbigorra@gmail.com> - 1.7.0
+- The release ritual the sibling repositories each kept copied into their Maak files is now a module, (maak release): a release-config record for the facts a repository owns and four task bodies -- release-print-version, release-check-version, release-sync-version and release-cut -- with #:version-shape for a project that numbers its versions in four parts, the Markdown changelog marker taken from the file name, and a renamed badge staged into the release commit.
 * Fri Dec 11 2026 Josep Bigorra <jjbigorra@gmail.com> - 1.6.11
 - Reading and writing a file is UTF-8 by name, so a machine without a UTF-8 locale no longer replaces the accented letters and em dashes of a changelog or a version source with question marks when a task rewrites it.
 * Fri Dec 11 2026 Josep Bigorra <jjbigorra@gmail.com> - 1.6.10

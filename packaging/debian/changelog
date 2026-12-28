@@ -1,3 +1,9 @@
+maak (1.7.0-1) unstable; urgency=medium
+
+  * The release ritual the sibling repositories each kept copied into their Maak files is now a module, (maak release): a release-config record for the facts a repository owns and four task bodies -- release-print-version, release-check-version, release-sync-version and release-cut -- with #:version-shape for a project that numbers its versions in four parts, the Markdown changelog marker taken from the file name, and a renamed badge staged into the release commit.
+
+ -- Josep Bigorra <jjbigorra@gmail.com>  Tue, 29 Dec 2026 00:32:04 +0100
+
 maak (1.6.11-1) unstable; urgency=medium
 
   * Reading and writing a file is UTF-8 by name, so a machine without a UTF-8 locale no longer replaces the accented letters and em dashes of a changelog or a version source with question marks when a task rewrites it.
